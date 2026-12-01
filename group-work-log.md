@@ -47,3 +47,7 @@
 
 ### Discussion
 - Briefly discussed what we plan on working on. We are waiting until thursday to have a clearer idea of what our final presentation will look like. 
+
+### Contributions
+- Eric Campos
+- Ben Taylor
