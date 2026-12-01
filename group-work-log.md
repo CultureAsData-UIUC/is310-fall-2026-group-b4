@@ -42,3 +42,8 @@
 - Eric Campos: Updated the Markdown file.
 - Jaylin Chen: Contributed through discussing.
 - Ben Taylor: Contributed through discussing. 
+
+## 2026-12-1
+
+### Discussion
+- Briefly discussed what we plan on working on. We are waiting until thursday to have a clearer idea of what our final presentation will look like. 
