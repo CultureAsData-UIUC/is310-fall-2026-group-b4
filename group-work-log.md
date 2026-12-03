@@ -51,3 +51,13 @@
 ### Contributions
 - Eric Campos
 - Ben Taylor
+
+## 2026-12-3
+
+### Discussion
+- Discussed our upcoming group presentation and our principles.
+
+### Contributions
+- Eric Campos
+- Ben Taylor
+- Britney Olaleye
