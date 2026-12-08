@@ -61,3 +61,15 @@
 - Eric Campos
 - Ben Taylor
 - Britney Olaleye
+
+## 2026-12-5/6/7
+
+### What we worked on
+- We all separately worked on group-principles.md throughout the weekend and monday.
+- Divided the work between principles.
+
+### Contributions
+- Britney Olaleye: Wrote Principle 2, how we developed, and purpose. 
+- Ben Taylor: Wrote Principle 1, wrote some of the Resources information.
+- Jaylin Chen: Wrote Principle 4 and some of the resources section.
+- Eric Campos: Wrote Principle 3, wrote a part of the Resources section.
