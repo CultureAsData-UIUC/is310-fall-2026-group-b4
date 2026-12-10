@@ -23,18 +23,20 @@
     "documented_response": "The WNBA and WNBPA negotiated a new collective bargaining agreement that expanded maternity and family benefits for players.",
     "uncertainty_context": "This is an official transcript of the negotiating organizations' statements, not an independent investigation. It documents a change in employment benefits but does not by itself establish discriminatory intent or explain every player's experience under the previous policy."
   },
-  {
-    "source_id": "S001",
-    "event_title": "Dearica Hamby Files EEOC Pregnancy Discrimination Complaint",
-    "date": "September 2023",
-    "institution_involved": "Las Vegas Aces; WNBA",
-    "issue_category": "Working conditions",
-    "source_title": "WNBA player files discrimination claim over treatment during pregnancy",
-    "source_url": "https://www.washingtonpost.com/sports/2023/10/04/dearica-hamby-aces-pregnancy-becky-hammon/",
-    "source_description": "The Washington Post reported that Dearica Hamby filed a gender discrimination complaint with the Equal Employment Opportunity Commission in 2023. Hamby alleged that after she disclosed her pregnancy, the Las Vegas Aces' coach questioned her pregnancy and commitment to the team, and that she was subsequently traded to the Los Angeles Sparks.",
-    "documented_response": "Hamby filed a complaint alleging discrimination. The Aces and WNBA were involved in the dispute, and the league conducted an investigation.",
-    "uncertainty_context": "These details describe reported allegations and responses, not a finding that every allegation was proven. The source reflects reporting about the complaint and does not establish every party's intent."
-  },
+  
+{
+  "source_id": "S001",
+  "event_title": "Dearica Hamby Files Federal Lawsuit Against WNBA and Las Vegas Aces",
+  "date": "August 12, 2024",
+  "institution_involved": "Las Vegas Aces and WNBA",
+  "issue_category": "Working conditions and pregnancy discrimination",
+  "source_title": "Sparks' Dearica Hamby sues WNBA, Aces alleging discrimination",
+  "source_url": "https://www.espn.com/wnba/story/_/id/40839309/sparks-dearica-hamby-sues-wnba-aces-alleging-discrimination",
+  "source_description": "ESPN reported that Dearica Hamby filed a federal lawsuit against the WNBA and Las Vegas Aces on August 12, 2024. Hamby alleged that the Aces discriminated and retaliated against her after she disclosed her pregnancy, contributing to her January 2023 trade to the Los Angeles Sparks. She also alleged that the WNBA failed to properly investigate the matter.",
+  "documented_response": "The WNBA stated that it was aware of the legal filing and was reviewing the complaint. The Aces and coach Becky Hammon had previously denied discrimination and said the trade was based on basketball decisions. The WNBA had investigated the matter and suspended Hammon for two games in May 2023.",
+  "uncertainty_context": "This record documents allegations in a federal lawsuit and the responses reported by ESPN. The allegations should not be treated as proven findings. The WNBA's investigation and disciplinary action do not establish that every allegation was proven."
+},
+
   {
     "source_id": "S011",
     "event_title": "WNBA Announces Full-Time Charter Flights for All Teams",
