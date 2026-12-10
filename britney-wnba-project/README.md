@@ -6,7 +6,7 @@ This project examines gender inequality in the Women's National Basketball Assoc
 
 Rather than treating basketball as only statistics and game outcomes, this project collects contextual records about the institutions, decisions, public claims, and responses that shape players' working lives.
 
-The project recognizes that statistics alone may not explain the institutional and social conditions surrounding professional athletes. By collecting contextual information, it aims to document issues that may be overlooked in traditional basketball datasets.
+The project recognizes that statistics alone may not explain the institutional and social conditions surrounding professional athletes. By collecting contextual information and comparing it with an existing basketball statistics dataset, the project examines what traditional sports data captures and what it may leave out.
 
 ## Research Question
 
@@ -14,15 +14,16 @@ What do records about WNBA compensation, benefits, workplace treatment, and work
 
 ## Dataset Description
 
-- **Dataset file:** `basketball_data.json`
+- **Contextual dataset:** `basketball_data.json`
 - **Source tracker:** `source_tracker.csv`
-- **Data validation script:** `data_audit.py`
 - **Current dataset size:** 11 records from 11 unique source URLs
 - **Primary research period:** January 1, 2023–December 31, 2025
+- **Comparison dataset:** SportsDataverse WNBA Player Season Stats
+- **Comparison period:** 2023–2025
 
-The dataset is an initial collection and does not yet meet the intended target of approximately 50–100 data items. Earlier material, including the 2020 Collective Bargaining Agreement (CBA), is included as historical context when it helps explain developments during the primary research period.
+The contextual dataset is an initial collection and does not yet meet the intended target of approximately 50–100 data items. Earlier material, including the 2020 Collective Bargaining Agreement (CBA), is included as historical context when it helps explain developments during the primary research period.
 
-Each record contains the following fields:
+Each contextual record contains the following fields:
 
 - `event_title`: The event, decision, claim, or development being documented.
 - `date`: The recorded date, which may represent a publication date or event date; these should not be treated as interchangeable.
@@ -81,90 +82,27 @@ Sources are considered based on their relevance to the research question and the
 
 The notes are converted into structured JSON records using the fields described above. A source tracker records publication and event dates, source type, topic, perspective, potential dataset record, and verification status.
 
-Python is used to validate the JSON structure, check for missing fields and duplicate source URLs, compare records between the JSON and CSV files, and summarize patterns across the dataset. Categories are analytical choices rather than neutral facts; they may be revised as the collection grows.
+Python is used to validate the JSON structure, check for missing fields and duplicate source URLs, and summarize patterns across the dataset. Categories are analytical choices rather than neutral facts; they may be revised as the collection grows.
 
-The project should preserve the distinction between what a source explicitly documents and what the researcher interprets from it.
-
-## Data Validation and Initial Audit Results
-
-A Python audit was conducted to check the consistency and organization of the current dataset.
-
-The audit examined:
-
-- The number of records in the JSON and CSV files.
-- Duplicate source IDs and URLs.
-- Source IDs missing from either file.
-- Differences in source titles and URLs between the two files.
-- Missing values in the CSV source tracker.
-- The distribution of records across issue categories and years.
-
-### Audit Results
-
-The initial audit produced the following results:
-
-| Validation Check | Result |
-|---|---:|
-| JSON records | 11 |
-| CSV records | 11 |
-| Duplicate JSON IDs | 0 |
-| Duplicate CSV IDs | 0 |
-| Duplicate CSV URLs | 0 |
-| IDs missing from CSV | 0 |
-| IDs missing from JSON | 0 |
-| Source title mismatches | 0 |
-| Source URL mismatches | 0 |
-| Missing CSV values | 0 |
-
-The audit confirmed that both files contain 11 corresponding records and that no duplicate IDs, duplicate URLs, missing CSV values, or source title and URL mismatches were detected.
-
-### Sources by Issue Category
-
-The standardized categories currently have the following distribution:
-
-| Issue Category | Number of Sources |
-|---|---:|
-| Media visibility and commercial growth | 4 |
-| Player compensation and revenue sharing | 3 |
-| Working conditions and player benefits | 2 |
-| Working conditions and pregnancy discrimination | 1 |
-| Player compensation and working conditions | 1 |
-| **Total** | **11** |
-
-### Sources by Year
-
-| Year | Number of Sources |
-|---|---:|
-| 2020 | 2 |
-| 2024 | 7 |
-| 2025 | 2 |
-| **Total** | **11** |
-
-The audit script also generated two visualizations:
-
-- `sources_by_category.png`
-- `sources_by_year.png`
-
-These charts provide a visual summary of the current collection.
-
-The audit confirms structural consistency between the JSON and CSV files. However, it does not independently verify every source claim, establish that all dates are correct, or demonstrate that the collection is comprehensive. Those limitations require continued source review and human judgment.
+The project preserves the distinction between what a source explicitly documents and what the researcher interprets from it.
 
 ## Computational Tools and Their Limitations
 
 The project uses several digital tools to support research and data organization:
 
-- **Python:** Used to validate JSON formatting, compare files, perform basic data checks, and generate visualizations.
+- **Python:** Used to validate JSON formatting, audit datasets, and support basic data analysis.
+- **Pandas:** Used to load, combine, inspect, and analyze CSV datasets.
 - **JSON:** Used to organize the contextual records into a structured format.
-- **CSV:** Used to maintain source information, including publication details, perspectives, and verification notes.
-- **Pandas:** Used to analyze and summarize the source tracker.
-- **Matplotlib:** Used to create visualizations of the dataset.
+- **CSV:** Used to maintain source information and store the existing comparison dataset.
+- **Matplotlib:** Used to create visual summaries of the contextual dataset.
 - **GitHub:** Used to store project files and document project development.
 - **ChatGPT:** Used primarily for brainstorming, discussing the research focus, reviewing project descriptions, and occasional troubleshooting.
 
-These tools support organization and review but do not replace source evaluation or human interpretation. For example, valid JSON formatting does not guarantee that the information inside a record is accurate. Automated tools may also overlook context, misinterpret claims, or categorize information incorrectly. Sources and interpretations therefore require human review.
+These tools support organization and review but do not replace source evaluation or human interpretation. Valid JSON formatting does not guarantee that the information inside a record is accurate. Automated tools may also overlook context, misinterpret claims, or categorize information incorrectly. Sources and interpretations therefore require human review.
 
 ## Initial Dataset Patterns
 
-The current collection includes records about:
+The current contextual collection includes records about:
 
 - Working conditions and maternity-related policies.
 - A pregnancy-discrimination complaint and the need to distinguish allegations from established findings.
@@ -173,46 +111,175 @@ The current collection includes records about:
 - Attendance, viewership, merchandise, and commercial growth.
 - Collective bargaining and player compensation.
 
-These records show that the project brings together different types of evidence. For example, reported audience growth documents commercial expansion, while union statements and collective bargaining coverage document disputes about how players' priorities and economic interests are addressed. Neither type of evidence alone establishes the overall extent or cause of gender inequality.
+These records show that the project brings together different types of evidence. For example, reported audience growth documents commercial expansion, while union statements and collective bargaining coverage document disputes about how players' priorities and economic interests are addressed.
+
+Neither type of evidence alone establishes the overall extent or cause of gender inequality.
 
 The collection is still small, so these patterns are preliminary rather than representative conclusions about the entire league.
 
-## Planned Comparative Dataset Audit
+## Comparative Dataset Audit
 
-The project will compare its contextual records with a specific statistics-focused basketball dataset. The comparison dataset must be identified and documented before the comparative audit is considered complete.
+To examine what a statistics-focused basketball dataset captures and what it may leave out, this project compares its contextual records with the **SportsDataverse WNBA Player Season Stats** dataset.
 
-The audit will examine:
+### Comparison Dataset Description
 
-1. **Coverage:** Which players, teams, seasons, and events appear in both datasets?
-2. **Missing context:** Which labor issues, policies, public claims, institutional responses, or workplace experiences are not represented in the statistics-focused dataset?
-3. **Data structure:** What counts as a record in each dataset, and which fields, units, dates, and categories are available?
-4. **Research questions:** Which questions can be answered with performance statistics, and which require contextual sources?
-5. **Limitations:** How do collection methods and category choices shape what researchers can see?
+- **Dataset:** SportsDataverse WNBA Player Season Stats
+- **Original data source:** ESPN
+- **Platform:** SportsDataverse
+- **Seasons examined:** 2023, 2024, and 2025
+- **Original files:** `player_season_stats_2023.csv`, `player_season_stats_2024.csv`, and `player_season_stats_2025.csv`
+- **Combined file:** `wnba_player_season_stats_2023_2025.csv`
 
-A contextual event missing from a statistics dataset is not automatically evidence of discrimination or intentional exclusion. The audit will explain what each dataset was designed to capture and what its structure makes difficult to investigate.
+The dataset contains season-level player statistics, including:
+
+- `season`
+- `athlete_id`
+- `athlete_display_name`
+- `athlete_first_name`
+- `athlete_last_name`
+- `athlete_position_abbreviation`
+- `athlete_jersey`
+- `team_id`
+- `team_display_name`
+- `category`
+- `stat_label`
+- `stat_name`
+- `stat_display_name`
+- `stat_description`
+- `display_value`
+- `value`
+
+The data is organized in long format, meaning that a player may have multiple statistical records within a season rather than one row containing all of that player's statistics.
+
+**Official documentation:**
+
+- [SportsDataverse WNBA Player Season Stats Documentation](https://github.com/sportsdataverse/wehoop-wnba-data/blob/main/docs/datasets/player_season_stats.md)
+- [SportsDataverse WNBA Player Data Loaders](https://py.sportsdataverse.org/docs/wnba/reference/loaders/player)
+
+### Computational Audit Method
+
+Python and pandas were used to:
+
+1. Load the three individual season CSV files.
+2. Combine the files into one dataset.
+3. Count the total records and columns.
+4. Examine records by season.
+5. Identify unique player and team identifiers.
+6. Summarize statistical categories.
+7. Check missing values.
+8. Identify duplicate rows.
+
+The audit script is saved as `comparison_dataset/comparison_audit.py`.
+
+### Computational Audit Results
+
+The combined dataset contained **21,115 statistical records and 16 columns**.
+
+#### Records by Season
+
+| Season | Records |
+|---|---:|
+| 2023 | 6,638 |
+| 2024 | 6,721 |
+| 2025 | 7,756 |
+| **Total** | **21,115** |
+
+The dataset included:
+
+- **257** unique player identifiers.
+- **13** unique team identifiers.
+- **16** total columns.
+
+#### Statistical Categories
+
+| Category | Records |
+|---|---:|
+| Averages | 8,910 |
+| Totals | 7,365 |
+| Miscellaneous | 4,840 |
+
+#### Missing Values
+
+The audit identified missing values in several fields:
+
+| Field | Missing Values |
+|---|---:|
+| `athlete_first_name` | 12,085 |
+| `athlete_last_name` | 12,085 |
+| `value` | 2,958 |
+| `team_display_name` | 860 |
+| `athlete_jersey` | 129 |
+
+The remaining fields had no missing values.
+
+The `athlete_display_name` field was complete, so missing first- and last-name components did not necessarily mean that a player's displayed name was unavailable.
+
+#### Duplicate Records
+
+The audit identified **zero duplicate rows** in the combined dataset.
+
+### Comparison and Findings
+
+The two datasets serve different purposes.
+
+The SportsDataverse dataset organizes player performance information into statistical records. It can support questions about player performance, statistical averages, totals, and differences across seasons.
+
+However, its listed fields do not directly document:
+
+- Player salary negotiations.
+- Collective bargaining disputes.
+- Maternity-related benefits.
+- Workplace treatment.
+- Pregnancy-discrimination complaints.
+- Sponsorship opportunities and unequal brand visibility.
+- Institutional responses to players' workplace concerns.
+
+The contextual dataset provides information about these issues through journalism, official announcements, public statements, and other documented sources. It preserves information that cannot be represented through player performance statistics alone.
+
+For example, a statistical record may show a player's performance during a season, but it does not necessarily explain the employment policies, compensation structures, or workplace conditions affecting that player's professional experience.
+
+The comparison demonstrates that a large dataset is not automatically a complete account of a subject. SportsDataverse contains substantially more records, but those records are designed to capture statistical information. The contextual dataset is smaller, but it preserves different forms of evidence relevant to labor conditions and institutional decisions.
+
+The two datasets therefore offer different kinds of information rather than competing measurements of the same thing.
+
+### Limitations of the Comparison
+
+The two datasets have different units of analysis. The SportsDataverse dataset counts statistical rows, while the contextual dataset counts individual source-based records. Multiple statistical records may be associated with the same player and season. Their record counts should therefore not be treated as directly equivalent.
+
+The contextual collection currently contains only 11 records and is not a comprehensive representation of the WNBA. The SportsDataverse dataset is also designed primarily to document statistical information rather than employment conditions.
+
+The lack of labor-related fields in the statistics dataset should not automatically be interpreted as intentional exclusion or evidence of discrimination. Instead, the audit identifies differences in dataset purpose, structure, and available information.
+
+The comparison does not independently establish the causes or extent of gender inequality in the league. It demonstrates why additional contextual sources are necessary to investigate questions that performance statistics alone cannot answer.
+
+## Visualizations
+
+The project includes two visualizations generated using Python and Matplotlib:
+
+- `sources_by_category.png` — summarizes the distribution of contextual sources across issue categories.
+- `sources_by_year.png` — summarizes contextual sources by confirmed event year.
+
+These visualizations provide an overview of the current collection. They should be interpreted cautiously because the dataset is small and some event dates remain unconfirmed.
 
 ## Limitations and Uncertainty
+
+Several limitations affect the current project:
 
 - **Small collection:** The current 11 records are an initial dataset, not a comprehensive account of WNBA gender inequality.
 - **Source selection:** Publicly available reporting may overrepresent highly visible controversies, prominent players, and events that attract substantial media attention.
 - **Different evidence types:** Official announcements, journalism, opinion pieces, allegations, and scholarly findings have different purposes and evidentiary strengths.
 - **Competing perspectives:** The league, players' association, individual players, journalists, and researchers may describe the same issue differently.
-- **Date ambiguity:** An article's publication date may not be the date an event occurred. Uncertain dates should remain explicitly qualified. For example, the November 17, 2024 AP article about sponsorship opportunities has a confirmed publication date, but the exact date of the campaign discussed is not confirmed in the current record.
+- **Date ambiguity:** An article's publication date may not be the date an event occurred. Uncertain dates should remain explicitly qualified.
 - **Interpretive categories:** Categorization involves researcher judgment and can oversimplify issues that overlap.
 - **Missing information:** Silence in a source does not prove that an event did not occur, and absence from a dataset does not by itself prove bias.
 - **Changing conditions:** League policies, commercial arrangements, and collective bargaining can change over time. Claims must be interpreted in the period to which they apply.
+- **Comparison limitations:** The contextual and statistical datasets use different units of analysis and were designed for different purposes.
 
 The current collection should therefore be understood as an initial research resource. Its records provide examples of issues and perspectives, not a complete measurement of inequality across the league.
 
 ## Research Sources
 
 ### Primary and Journalistic Sources
-
-- WNBA. "Transcript - WNBA-WNBPA Conference Call."  
-  https://www.wnba.com/news/transcript-wnba-wnbpa-conference-call
-
-- WNBA. "WNBA Set to Institute Full Charter Program During 2024 Season."  
-  https://www.wnba.com/webview/news/charter-flight-program-2024
 
 - WNBA. "WNBA and WNBPA Reach Tentative Agreement on Groundbreaking Eight-Year Collective Bargaining Agreement." January 14, 2020.  
   https://www.wnba.com/news/wnba-and-wnbpa-reach-tentative-agreement-on-groundbreaking-eight-year-collective-bargaining-agreement
@@ -262,35 +329,40 @@ These publications provide research context. They are not substitutes for verify
 
 ## Project Files
 
-- `basketball_data.json` — Structured contextual dataset.
-- `source_tracker.csv` — Source metadata, perspective, and verification notes.
-- `data_audit.py` — Python script used to validate and compare the dataset files and generate summaries and charts.
-- `sources_by_category.png` — Visualization of the number of records in each issue category.
-- `sources_by_year.png` — Visualization of the number of records by year.
-- `README.md` — Project scope, collection criteria, methods, audit results, and limitations.
-- `ai-chat-log.md` — Documentation of AI assistance during the project.
+- `basketball_data.json` — structured contextual dataset.
+- `source_tracker.csv` — source metadata, perspectives, dates, and verification notes.
+- `README.md` — project overview, research question, methodology, audit results, and limitations.
+- `data_audit.py` — Python script used to validate and summarize the contextual dataset.
+- `comparison_dataset/comparison_audit.py` — Python script used to audit the existing comparison dataset.
+- `comparison_dataset/player_season_stats_2023.csv` — 2023 player season statistics.
+- `comparison_dataset/player_season_stats_2024.csv` — 2024 player season statistics.
+- `comparison_dataset/player_season_stats_2025.csv` — 2025 player season statistics.
+- `comparison_dataset/wnba_player_season_stats_2023_2025.csv` — combined 2023–2025 comparison dataset.
+- `sources_by_category.png` — visualization of contextual sources by category.
+- `sources_by_year.png` — visualization of contextual sources by confirmed event year.
+- `ai-chat-log.md` — documentation of AI assistance during the project.
 
 ## Next Steps and Potential for Scaling
 
-The current dataset contains 11 contextual records. Although it does not meet the intended initial target of approximately 50–100 items, it provides a starting point for examining how labor conditions, compensation, workplace policies, media visibility, and commercial growth are documented in the WNBA.
+The current contextual dataset contains 11 records. Although it does not meet the intended initial target of approximately 50–100 items, it provides a starting point for examining how labor conditions, compensation, workplace policies, media visibility, and commercial growth are documented in the WNBA.
 
-Rather than treating the current collection as a comprehensive representation of the league, future development could expand it through a combination of automated collection methods and human review.
+Future development could expand the collection through a combination of automated collection methods and human review.
 
 ### Potential Computational Methods
 
 **Web scraping:** Public news archives, league announcements, and players' association websites could be searched for relevant articles and announcements. Scraping would require attention to website terms, access restrictions, and changes in page structure.
 
-**APIs and existing datasets:** Sports and news APIs could provide larger collections of articles, league information, and statistics. These sources could be combined with the contextual records to compare what performance-focused datasets capture with what they leave out.
+**APIs and existing datasets:** Sports and news APIs could provide larger collections of articles, league information, and statistics. These sources could be combined with contextual records to compare what performance-focused datasets capture with what they leave out.
 
-**Keyword and pattern matching:** Python could identify recurring terms related to salaries, collective bargaining, maternity benefits, sponsorship, media coverage, and workplace conditions. This could help organize large collections of potential sources.
+**Keyword and pattern matching:** Python could identify recurring terms related to salaries, collective bargaining, maternity benefits, sponsorship, media coverage, and workplace conditions. This could help organize larger collections of potential sources.
 
 **Large language models:** AI tools could assist with summarizing potential sources, identifying recurring topics, and suggesting preliminary categories. However, generated summaries and classifications would require human verification to prevent inaccurate interpretations or the treatment of allegations as established facts.
 
 ### Combining Contextual and Existing Data
 
-A future version of the project could combine this contextual dataset with a larger statistics-focused WNBA dataset. Player performance, attendance, and other quantitative measures could be examined alongside records about compensation, workplace policies, collective bargaining, and media visibility.
+A future version of the project could combine the contextual dataset with larger statistics-focused WNBA datasets. Player performance and other quantitative measures could be examined alongside records about compensation, workplace policies, collective bargaining, and media visibility.
 
-This approach would allow researchers to investigate questions that a statistics-only dataset may not answer. For example, performance statistics may document what happens on the court, while contextual records may provide information about the policies and institutional decisions that shape players' working conditions.
+This approach would allow researchers to investigate questions that a statistics-only dataset may not answer. Performance statistics may document what happens on the court, while contextual records may provide information about the policies and institutional decisions that shape players' working conditions.
 
 ### Challenges and Ethical Considerations
 
