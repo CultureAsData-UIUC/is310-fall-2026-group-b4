@@ -28,7 +28,7 @@ def fetch_soup(url):
 # company name is used for logic that separates rows.
 # note: when scraping, we do not capture the company. It is assumed that you will send the data to a company.csv
 def scrape_table(url, company):
-    console.print(f"[blue]Now scraping the Epic Games table...")
+    console.print(f"[blue]Now scraping the {company} table...")
     response3 = requests.get(f"{url}", headers = HEADERS, timeout=30)
     time.sleep(REQUEST_DELAY)
     table_rows = []
@@ -71,16 +71,17 @@ def clean_data(list):
 
     return list
 
-# this will return 4 lists. job_title, salary, location, starting date
+# this will return 6 lists. job_title, salary, location, submit date, starting date, start year
 def separate_columns(list):
     job_titles = divide_data(list, 0)
     salaries = divide_data(list, 1)
     fixed_salary = fix_salary(salaries)
     locations = divide_data(list, 2)
-    starting_dates = divide_data(list, 3)
-    years = get_year(starting_dates)
+    submit_dates = divide_data(list, 3)
+    starting_dates = divide_data(list, 4)
+    starting_years = get_year(starting_dates)
     
-    return job_titles, fixed_salary, locations, starting_dates, years
+    return job_titles, fixed_salary, locations, submit_dates, starting_dates, starting_years
     
 
 # takes a list of lists. separates the data in each individual list. 
@@ -107,43 +108,83 @@ def fix_salary(list):
         salary_list.append(int(salary))
     return salary_list
 
+def company_list(list, company):
+    company_list = []
+    for item in list:
+        company_list.append(company)
+
+    return company_list
+
+        
+
 def main():
 
-    tempList = scrape_table("https://h1bdata.info/index.php?em=rockstar+games+inc&job=&city=&year=all+years", "ROCKSTAR GAMES INC")
-    print(tempList)
-    tempList = clean_data(tempList)
+    rockList = scrape_table("https://h1bdata.info/index.php?em=rockstar+games+inc&job=&city=&year=all+years", "ROCKSTAR GAMES INC")
+    
+    rockList = clean_data(rockList)
 
-    job_list, salary_list, location_list, start_date_list, year_list = separate_columns(tempList)
+    job_list, salary_list, location_list, submit_date_list, starting_date_list, starting_year_list = separate_columns(rockList)
 
-    print(job_list)
-    print(salary_list)
-    print(location_list)
-    print(start_date_list)
-    print(year_list)
+    employer_list = company_list(job_list, "ROCKSTAR GAMES INC")
+   
 
-    complete_epic_table = []
+    complete_rock_table = []
 
-    for job, salary, local, date, year in zip(
+    for employer, job, salary, local, submit, start, year in zip(
+        employer_list,
         job_list,
         salary_list,
         location_list,
-        start_date_list,
-        year_list
+        submit_date_list,
+        starting_date_list,
+        starting_year_list
     ):
-        complete_epic_table.append(
+        complete_rock_table.append(
             {
+                "Employer": employer,
                 "Job Title": job,
                 "Salary": salary,
                 "Location": local,
-                "Starting Date": date,
-                "Year": year
+                "Submit Date": submit,
+                "Starting Date": start,
+                "Start Year": year
             }
         )
 
-    fieldNames = ["Job Title", "Salary", "Location", "Starting Date", "Year"]
-    with open("RockstarGames.csv", mode="w", newline="") as f:
+    epicList = scrape_table("https://h1bdata.info/index.php?em=epic+games+inc&job=&city=&year=all+years", "EPIC GAMES INC")
+    epicList = clean_data(epicList)
+    job_list, salary_list, location_list, submit_date_list, starting_date_list, starting_year_list = separate_columns(epicList)
+    employer_list = company_list(job_list, "EPIC GAMES INC")
+
+    complete_epic_table = []
+
+    for employer, job, salary, local, submit, start, year in zip(
+             employer_list,
+             job_list,
+             salary_list,
+             location_list,
+             submit_date_list,
+             starting_date_list,
+             starting_year_list
+         ):
+             complete_epic_table.append(
+                 {
+                     "Employer": employer,
+                     "Job Title": job,
+                     "Salary": salary,
+                     "Location": local,
+                     "Submit Date": submit,
+                     "Starting Date": start,
+                     "Start Year": year
+                 }
+             )
+
+
+    fieldNames = ["Employer", "Job Title", "Salary", "Location", "Submit Date", "Starting Date", "Start Year"]
+    with open("Rockstar_Epic_H1B_Job_Salaries.csv", mode="w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldNames)
         writer.writeheader()
+        writer.writerows(complete_rock_table)
         writer.writerows(complete_epic_table)
     
 
