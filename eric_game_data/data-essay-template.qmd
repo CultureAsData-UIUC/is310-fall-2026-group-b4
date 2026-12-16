@@ -43,6 +43,19 @@ Prioritize specific evidence from your datasets, code, and project process over 
 Introduce the cultural topic, the central question, and your main argument. Briefly identify both the dataset you created and the existing data you audited. Explain why examining them together matters. You may also include some of the documentation or background research you produced for Milestone 1.
 -->
 
+Across the entertainment industry, discrimination appears as a feature in society. Whether that discrimination reveals itself through the stereotyping of people, systemic issues, or 
+disrespect within workspaces, discrimination is very real. The realm of discrimination I sought to explore was wage discrimination in the games industry. 
+As the games industry has continued to balloon in prominence, it is worth examining the state of it. Like in other areas of the tech industry, it is dominated by men(Bailey, 2022). 
+This dominance of men in the tech sector made me curious about wage discrimination across gender in the games industry. Before beginning research, I hypothesized that women would be 
+make less than men and that in general that there would be less women in the field than men. This research has no intent on proving anything causal. This is an observational study 
+of discrepancies between Male and Female employees. Throughout this process, other areas of research revealed itself that could be interesting to follow up on.
+
+To answer this question, I created a custom dataset that contains Labor Condition Applications(LCA). These applications would be used as proxy for job listings(though that comes 
+with its own questions and issues). Using that custom dataset, I compared it with data from Evva Karr who surveyed many people within the games industry. Karr's dataset comprised of anonymous,
+self-reported data including salaries, gender, job titles. By examining these datasets together, we are able to get a rounded look at wages in the games industry. LCA data can be used as a 
+potential benchmark for salary expectations along with comparing it to real data provided by people in the industry.
+
+
 
 
 ## Creating the Custom Dataset
@@ -59,6 +72,9 @@ Explain:
 
 Link to the complete dataset, documentation, notebook, and supporting code in your group's GitHub repository. You are welcome to use supporting visualizations or tables or code excerpts to illustrate your process, but do not include the complete dataset or code in the essay. You may also reuse some of the documentation you produced for Milestone 2.
 -->
+To create this dataset, I used a website that created a [H1B Salary Database](https://h1bdata.info/index.php). 
+
+
 
 ## Auditing Existing Culture as Data
 
@@ -87,12 +103,12 @@ Return to the central question and explain the essay's most important finding. W
 
 ## Reproducibility and Reuse
 
-- **Group repository:** [Repository name](https://github.com/)
-- **Custom dataset:** [Dataset filename or folder](https://github.com/)
-- **Notebook and code:** [Notebook or code folder](https://github.com/)
+- **Group repository:** [is310-fall-2026-group-b4](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/tree/main)
+- **Custom dataset:** [RockEpicCategoryInflationEdited.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/data/RockEpicCategoryInflationEdited.csv)
+- **Notebook and code:** [Code Folder](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/tree/main/eric_game_data/code)
 - **Documentation:** [README or data dictionary](https://github.com/)
 - **License and reuse conditions:** Replace this text with the relevant license and any ethical or practical limits on reuse.
-- **Suggested citation:** Replace this text with a citation for your dataset and essay.
+- **Suggested citation:** Campos, Eric. (2026). Examining Wages in the Games Industry. School of Information Sciences, University of Illinois Urbana-Champaign.
 
 ## Works Cited
 
@@ -109,3 +125,7 @@ Then define the note on its own line elsewhere in the document:
 
 Footnotes should supplement the essay. Put complete citations in the Works Cited section using one consistent citation style.
 -->
+
+Bailey, E. N., Miyata, K., & Yoshida, T. (2019). Gender composition of teams and studios in video game development. Games and Culture, 16(1), 155541201986838. https://doi.org/10.1177/1555412019868381
+
+Buck, A. R. (2022). The price of consent: Identity wages in the games industry. Journal of Contemporary Ethnography, 51(6), 868–894. https://doi.org/10.1177/08912416221085558
