@@ -42,12 +42,12 @@ def categorizeJobs(dataframe):
     ]
 
     df['Job Category'] = np.select(conditions, choices, default = 'Uncategorized')
-    df.to_csv("eric_game_data/RockEpicCategoryInflation.csv", index=False)
+    df.to_csv("data/RockEpicCategoryInflation.csv", index=False)
     
     return None
 
 def main ():
-    data = pd.read_csv("eric_game_data/Rockstar_Epic_H1B_Job_Salaries_Adjusted.csv", encoding='cp1252')
+    data = pd.read_csv("data/Rockstar_Epic_H1B_Job_Salaries_Adjusted.csv", encoding='cp1252')
     categorizeJobs(data)
     
 
