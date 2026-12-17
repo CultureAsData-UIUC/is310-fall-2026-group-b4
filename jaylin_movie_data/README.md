@@ -36,7 +36,7 @@ The dialogue dataset I audited is from the [Gender Equality in Movies project](h
 
 ## How to Run my Code:
 
-Open `notebooks/audited_dataset_scenes.ipynb` in Jupyter or VS Code and run the cells from top to bottom. The notebook uses Python and pandas. If pandas is not installed, install it with:
+Open `notebooks/audited_dataset_scenes.ipynb` and run all of the cells. The notebook does use Python and Pandas. You can install pandas through the bottom command.
 
 ```bash
 pip install pandas
