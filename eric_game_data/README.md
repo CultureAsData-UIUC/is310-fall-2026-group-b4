@@ -42,7 +42,7 @@ Alison R. Buck, investigated some features of video game development that may re
 
 This is seen across the industry. In the company, Riot Games, they have quite a large female portion making up their staff, hovering around 20%. Despite this, many women have given interviews citing a "sexist 'bro culture'"(Bailey, 2019). In fact, across Riot's top management of 23 people, 21 are men. 
 
-Eric N. Bailey, in an investigation of gender composition in game development, notes that at Rockstar North, "the UK’s Gender Pay Gap database revealed that women working there earn a mean of 36% that of men". Bailey explains at the same time that this statistic does not show that women are making less for the same position(Bailey, 2022). 
+Eric N. Bailey, in an investigation of gender composition in game development, notes that at Rockstar North, "the UK’s Gender Pay Gap database revealed that women working there earn a mean of 36% that of men". Bailey explains at the same time that this statistic does not show that women are making less for the same position(Bailey, 2019). 
 
 Survey data in regards to wage discrimination is not new or novel, but finding data in regards to their job categories can empower people to advocate for oneself. While this investigation seeks to find wage discrimination in the games industry, it is ultimately meant to help people fight for better salaries based on their job title/category. 
 
