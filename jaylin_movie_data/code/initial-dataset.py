@@ -582,8 +582,12 @@ dataset = [
 
 data = pd.DataFrame(dataset, columns = columns)
 
-data.to_csv("movies-data.csv", index = False)
+data.to_csv("data/movies-data.csv", index=False)
 
 print(data)
 print("\nDataset successfully saved as movies-data.csv")
 print(f"Number of rows: {len(data)}")
+
+
+
+
