@@ -1,39 +1,44 @@
-# The Dataset 
-This dataset (**combined_manipulated_data.csv**) is a collection of job listings within the video game industry. This data comes from the [H1B Salary Database](https://h1bdata.info/index.php). The database indexes Labor Condition Applications. These applications are necessary if a company wants to hire a foreigner for a position. The fortunate part of these applications are that they must share a planned starting salary. A lot of listings from companies do not list there salaries. 
+# Custom Dataset Documentation
+The dataset, [RockEpicCategoryInflationEdited.csv](data/RockEpicCategoryInflationEdited.csv) is the complete dataset. This dataset contains 9 columns holding 293 rows of data. This data comes from the [H1B Salary Database](https://h1bdata.info/index.php). This data is public information provided by the Department of Labor. Labor Condition Applications(LCA) are needed to hire foreign workers and as a result are public. These LCAs hold a lot of information regarding salaries, job titles, and starting dates. To create this dataset, I scraped the database for two companies. Epic Games Inc and Rockstar Games Inc. These two companies are very large and prominent in the games industry. It seemed reasonable to use these two companies to build the dataset since they had a lot of LCAs on the website. I needed more information than the website provided, so I added two columns at the end. My datasets column variables and their descriptions are as follows:
+- Employer: The company who submitted the LCA
+- Job Title: The type of job an employee is going to work.
+- Salary (USD): The amount of money made in a year, in U.S. currency.
+- Location: The place the job will be.
+- Submit Date: The date the company submitted the LCA.
+- Starting Date: The date the employee starts work.
+- Adjusted Salary (2020 USD): The amount of money made in a year, adjusted to the value of the U.S. dollar in 2020.
+- Job Category: The broader area that an employee works in.
 
-From this database, I narrowed my search to two American video game companies, *Epic Games Inc* and *Rockstar Games Inc*. These two companies are large in the industry and had many positions avaiable to pull from. 
+## Transformative Steps
+The first creation of the dataset, collected with my [table_scraping](code/table_scraping.py) script resulted in [Rockstar_Epic_H1B_Job_Salaries.csv](data/Rockstar_Epic_H1B_Job_Salaries.csv). This was the raw data with all data left unchanged. This was a good place to start, but the LCAs had been submitted through many years. I required adding a new column that represented the inflation/deflation that has happened across years. I settled on the year 2020 since the data I planned on auditing had many submissions from that year. Using my [inflation_adjust script](code/inflation_adjust.py), I had a new dataset called [Rockstar_Epic_H1B_Job_Salaries_Adjusted.csv](data/Rockstar_Epic_H1B_Job_Salaries_Adjusted.csv). This dataset lost several rows of data that were submitted in 2026 since the inflation library I used did not have the capability to calculate it. 
 
-From the H1B Salary Database, I webscraped job listings from Epic and Rockstar to create preliminary datasets to start refining. 
+The dataset went through two more transformations. In order to have overlap between my custom dataset and the to be audited dataset, I wanted to put rows of data into categories. Using my [categorizer script](code/categorizer.py), rows of data were given a 'Job Category' based on their job title. If a job title had the words "Lead", "Director", "Senior", etc., I would label them as seniors. If a job title had words like "Programmer", "Engineer", "QA", "Artist", I would categorize them as such. The biggest issue with this is that a lot of people are labeled 'Software Developers' even if they have varying job titles. However, I stuck with this because I was roughly following how the dataset I planned to audit categorized these job titles. Regardless, this resulted in [RockEpicCategoryInflation.csv](data/RockEpicCategoryInflation.csv). 
 
-# Road To The Dataset
-The preliminary datasets, **EpicGames.csv** and **RockstarGames.csv**, collected four categories of data.
-1. Job Title
-2. Salary (USD)
-3. Location (Job Site)
-4. Starting Date (xx/xx/xxxx)
+After all that, I went through every instance of 'Senior' to further categorize their job category. If the job title had words like "programmer", "engineer", etc., I would label them as "Senior X" where X is whatever dominant word was in their job title. This still resulted in a lot of uncategorized rows of data and lots of generic rows labeled "Seniors". This resulted in a lot of data going unused. However, the data remains because the salary data is still valuable. This is seen in the final version of the dataset [RockEpicCategoryInflationEdited.csv](data/RockEpicCategoryInflationEdited.csv). 
 
-This data was a good starting point. With over 250 rows of data, this data went through another transformation where I separated the starting date and added the year. This was necessary so I could programmatically inflate/deflate the salaries to a common year. I landed on the year 2020 as my marker year. This resulted in **RockstarGames_adjusted.csv** and **EpicGames_adjusted.csv**. From these two datasets, I narrowed my search even further. 
+### Reuse Conditions
+You are free to reuse this custom dataset and the scripts that went into it to your liking. Change the user-agent to an appropriate user-agent when scraping.
 
-Before the final dataset, I added another column to the data where I generalized the Job Title to a Job Category. The dataset I plan to audit also had a generalized job category. I decided this was the best course of action because a generalized job category would make comparing to similar job titles more feasible in a program. I also removed listings that had no easily catergorizable job titles. From over 250 job listings, I reduced to around 150 job listings. This resulted in the datasets, **EpicGames_manipulated.csv** and **RockstarGames_manipulated.csv**. This 
+If you are not transforming the data, be aware that the Job Category column is very intepretative. There is room for improvement there in how you categorize it. 
 
 
+# Global_GameDev_Salaries Audit
 
-# Final Dataset
-The final dataset, **combined_manipulated_data.csv**, was reduced to 100 job listings. These job listings were picked in preparation of comparing to the other dataset. I picked job listings that showed up many times in the to be audited dataset and jobs that seemed to have many occurences of different genders. The final dataset collected 8 fields of interest.
+The dataset I audited was created by Evva Karr. They are a veteran in the games industry. Karr is the CEO and Founder of the company, Glitch. Separate of that, Karr created an open survey for game developers to share their salaries. Karr made this survey in 2020 with the goal of helping people to get paid what they deserve (Karr, 2021). This dataset added data between the years 2020-2022. This directory has since then not added more data. As a result, this dataset rests with 800 rows of data from game developers all over the world. The [Global Game Dev Salaries dataset](data/Global_GameDev_Salaries_EvvaKarr.csv) records the job title, country, currency, gross salary in USD and their own currency, gender, ethnicity and more. This was a comprehensive dataset that would allow for a lot of analysis of many types of questions. This dataset inspired the entirety of the project. I wanted to investigate the demographics of game developers. I wanted to investigate the differences between Male and Female developers in the industry. 
 
-1. Job Title
-2. Salary (USD)
-3. Location (Job Site)
-4. Starting Date (xx/xx/xxxx)
-5. Year
-6. Adjusted Salary (2020 USD)
-7. Job Category 
-8. Company
+To analyze these topics, I used a [jupyter notebook](notebooks/salary_Analysis.ipynb), pandas, and altair. I looked at the initial dataset from Karr that revealed that of the 819 responses, 494 respondees were male. 268 were female. This male dominance seems to be consistent with other research in the industry(Buck, 2022). I decided to make a subset of the data. I first filtered out non-American responses. Since the custom dataset was comprised of only American LCAs, even if foreign salaries were adjusted to USD, they would be lower than American salaries. I also filtered the data to only rows from 2020. I did this so I would not have to adjust for inflation or other mishaps. Additionally, for the majority of the analysis I filtered out genders that fell outside of the typical binary. Unfortunately, there was not a lot of data with these identities and were hard to analyze. For the scope of this project, it was limited to the analysis between male and female respondees. This resulted in the final subset being 332 rows of data. 
 
-# The Dataset To Be Audited
-The dataset to be audited comes from Evva Karr. She is the founder of GLITCH, a company dedicated to supporting startup game studios. Karr is a [veteran of the games industry](https://bizcommunity.gamescom.global/event/gamescom-asia-x-thailand-game-show-2026-1/person/RXZlbnRQZW9wbGVfNDg3ODIzMzc=), with fifteen years under her belt across a myriad of studios.  Between 2020 and 2021, she held an anonymous survey where game developers could report their salaries. Across two years, the dataset has collected around 900 rows of data from developers all over the world. The data is accessible from a [Google Spreadsheet](https://docs.google.com/spreadsheets/d/1cM3_iBGF8IXZfLS5GKvC0-JWh0tS6TVYJJ-HxlguinA/htmlview#?usp=sharing&pru=AAABcrSmbYk*J5OhG3eCmEl1Xu_Y325bRg). 
+From there, I created a histogram to visualize wage distribution between male and female respondees. The histogram shows a couple of points that may be obvious, but are valuable to see regardless. First, the majority of respondees in this subset continue to be male. Additionally, male respondees also have more high paying jobs in the highest salary tiers, in particular the $150,000-$200,000 bracket had a 1:10 female to male ratio. However, that population was low with only 22 respondees being in that bracket. The majority, 151 respondees, fell into the $50,000-$100,000 salary bracket where the amount of male and female respondees are pretty close. About 43% of people in that bracket were female. Below is the histogram visualization. 
+![Female and Male Salary Histogram](images/karrFemaleMaleHist.png)
 
-With this data, I seek to investigate wage discrimination in the video game industry. Karr's dataset has job titles, job categories, salaries, and self-reported genders. With my collection of job listings/salaries, I plan to see if women are being paid less than men in their respective job category/field. The audited data will provide an average for what a person can expect to be paid in a job category. I can see how close or far they are from my collection of job listings for similar job categories. 
+From there, I examined three common jobs categories in Karr's dataset. I examined software developers, artists, and producers. I created three boxplot visualizations to show the range of salaries between male and female respondees. For software developers and artists, male respondees had higher salary medians than female respondees. In fact, male respondees made about 5.5% and 9.2% more, respectively. Producers, interestingly, had more female in population and also had a higher median salary than males with a 24% higher median. In the end, male respondees made more money than female respondees in most fields with some exceptions.     
+
+![Box plot of Software Developers](images/boxSoftware.png)
+![Box plot of Artists](images/boxArtists.png)
+![Box plot of Producers](images/boxProducers.png)
+
+## Limitations
+This data could be even more useful if we knew what companies these people worked at. However, that would be too much information and would make this less anonymous. Additionally, comparisons to the custom dataset are difficult. The custom dataset is made up of LCAs and are influenced by immigration policy. Adding on to that, the companies that I scraped are two of the wealthiest in the industry. They have a lot more money to spend when hiring developers. As a result, attempts to compare are difficult with skewed data and not even truly comparable data. 
 
 # Why Investigate?
 The discussion of wage discrimination is not new. There are many social factors that affect wages and social mobility. Men (primarily White men) are the majority of workers in video game development(Buck, 2022). This seems to be seen in Karr's dataset where, around 60% are male and 33% are female. 
@@ -47,11 +52,14 @@ Eric N. Bailey, in an investigation of gender composition in game development, n
 Survey data in regards to wage discrimination is not new or novel, but finding data in regards to their job categories can empower people to advocate for oneself. While this investigation seeks to find wage discrimination in the games industry, it is ultimately meant to help people fight for better salaries based on their job title/category. 
 
 # Reflection
-So far the collection of data went smoothly. The actual methods to investigate the research question will be ironed out later in the semester. However, we should be poised to effectively answering and visualizing the research question.
 
+This was a very difficult thing to research. I definitely bit more than I could chew. The statistical analysis could have been deeper and more novel. However, I am an amateur in regards to statistical analysis so I think I did pretty decent. There is a lot of interesting avenues to take this data though. We can examine to see if there are differences between queer identities and non-queer identities, the differences between foreign workers and citizens, or even comparing the people in Karr's dataset to employees from Epic and Rockstar. This research has opened my interest into exploring other areas of the game industry and the people involved. 
 
 # References
 
 Bailey, E. N., Miyata, K., & Yoshida, T. (2019). Gender composition of teams and studios in video game development. Games and Culture, 16(1), 155541201986838. https://doi.org/10.1177/1555412019868381
 
+
 Buck, A. R. (2022). The price of consent: Identity wages in the games industry. Journal of Contemporary Ethnography, 51(6), 868–894. https://doi.org/10.1177/08912416221085558
+
+Evva Karr (@EvvaKarr) on x. X (formerly Twitter). (2021, August 12). https://x.com/EvvaKarr/status/1425938472146292746 

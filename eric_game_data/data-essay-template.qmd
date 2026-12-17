@@ -59,7 +59,7 @@ When categorizing, a lot of data is intepretive. As previously mentioned, I had 
 
 ## Conclusion
 
-Wages in the games industry seems to be unbalanced. As far as our interest in the wages of the games industry between male and female employees, it is very common for male employees to make more money than females. This research has found that there seems to be consistent difference in wages per job category and found that respondees from Karr's dataset make far less than H1B salary data from Rockstar Games Inc and Epic Games Inc. With data concerning people, it is very sensitive. People work tirelessly to produce good work in their fields. Regardless of median, mean, or average salaries, this data does not represent people's skill or ability. This cultural material should be seen as a tool to advocate for one's self in the games industry.  
+Wages in the games industry seems to be unbalanced. As far as our interest in the wages of the games industry between male and female employees goes, it is very common for male employees to make more money than females. This research has found that there seems to be consistent difference in wages per job category and found that respondees from Karr's dataset make far less than H1B salary data from Rockstar Games Inc and Epic Games Inc. With data concerning people, it is very sensitive. People work tirelessly to produce good work in their fields. Regardless of median, mean, or average salaries, this data does not represent people's skill or ability. This cultural material should be seen as a tool to advocate for one's self in the games industry.  
 
 
 ## Reproducibility and Reuse
@@ -68,7 +68,7 @@ Wages in the games industry seems to be unbalanced. As far as our interest in th
 - **Custom dataset:** [RockEpicCategoryInflationEdited.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/data/RockEpicCategoryInflationEdited.csv)
 - **Notebook and code:** [Code Folder](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/tree/main/eric_game_data/code)
 - **Documentation:** [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/README.md)
-- **License and reuse conditions:** The license used by this project is CC0 1.0 Universal. You may use this remix this as you'd like. 
+- **License and reuse conditions:** The license used by this project is CC0 1.0 Universal. You may remix this project as you'd like. 
 - **Suggested citation:** Campos, Eric. (2026). Examining Wages in the Games Industry. School of Information Sciences, University of Illinois Urbana-Champaign.
 
 ## Works Cited
