@@ -68,7 +68,7 @@ Wages in the games industry seems to be unbalanced. As far as our interest in th
 - **Custom dataset:** [RockEpicCategoryInflationEdited.csv](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/data/RockEpicCategoryInflationEdited.csv)
 - **Notebook and code:** [Code Folder](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/tree/main/eric_game_data/code)
 - **Documentation:** [README](https://github.com/CultureAsData-UIUC/is310-fall-2026-group-b4/blob/main/eric_game_data/README.md)
-- **License and reuse conditions:** Replace this text with the relevant license and any ethical or practical limits on reuse.
+- **License and reuse conditions:** The license used by this project is CC0 1.0 Universal. You may use this remix this as you'd like. 
 - **Suggested citation:** Campos, Eric. (2026). Examining Wages in the Games Industry. School of Information Sciences, University of Illinois Urbana-Champaign.
 
 ## Works Cited
