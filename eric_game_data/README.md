@@ -19,6 +19,14 @@ After all that, I went through every instance of 'Senior' to further categorize 
 ### Reuse Conditions
 You are free to reuse this custom dataset and the scripts that went into it to your liking. Change the user-agent to an appropriate user-agent when scraping.
 
+To get started, run 
+
+```
+pip install -r requirements.txt
+```
+
+
+
 If you are not transforming the data, be aware that the Job Category column is very intepretative. There is room for improvement there in how you categorize it. 
 
 
