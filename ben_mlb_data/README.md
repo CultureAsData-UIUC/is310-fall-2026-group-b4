@@ -2,68 +2,69 @@
 Ben Taylor
 
 ## The Dataset
-The dataset describes the contracts signed by MLB free agents in the 2024-2025 offseason, plus each player's 2024 season statistics and a hand-compiled nationality field. It contains 55 rows, one per signing. It combines two sources:
+The dataset describes the contracts signed by MLB free agents in the 2024-2025 and 2025-2026 offseason, plus each player's statistics from the season before signing and a birth country field from the Lahman database. It contains 153 rows, one per signing (49 from 2024-2025 and 104 from 2025-2026). It combines three sources:
 
-- **Bleacher Report Free-Agent Tracker** This article supplied the list of players and the teams they signed with, alongside the contract length and value.
-- **Baseball-Reference Database** This database provided the 2024 batting and pitching statistics through an export that supplied the players statistics.
+- **Bleacher Report Free-Agent Tracker** These two articles supplied the list of players and the teams they signed with, alongside the contract length and value. For 60 rows, I had to find the contract terms by hand using ESPN and MLB.com
+- **Baseball-Reference Database** This database provided the 2024 and 2025 batting and pitching statistics through an export that supplied the players statistics. The final dataset kept WAR, positon, age and previous team.
+- **Lahman Baseball Database**
+This database provided each player's birth country
 
-Through this dataset, I aim to answer my larger question on 'How baseball contract data can be used to study racial inequality.' The dataset I created was inspired by a dataset created by Masella (2017), who created his own datasets from the years 2012-2015 tracking MLB players contracts and their statistics in according years. I used his datasets as a model for what my contract dataset might contain, but did not reuse his data. I built a new, smaller dataset for a specific year. 
+Through this dataset, I aim to answer my larger question on whether a player's birth country (US-born vs non_US-born) is related to the value of his free-agent contract. The dataset I created was inspired by a dataset created by Masella (2017), who created his own datasets from the years 2012-2015 tracking MLB players contracts and their statistics in according years. I used his datasets as a model for what my contract dataset might contain, but did not reuse his data. I built a new dataset for two different offseasons, and his race variable is replaced with birth country.
 
-For the initial dataset, I focused on just one specific MLB offseason, as to keep my scope narrow. The biggest challenge I've faced while creating the initial dataset was how to represent a players race. I am still working on a solution to this without inferring, but for now have settled on a nationality column that tracks a players nationality, rather than their race.
+I started out wanting to study race. The biggest challenge I faced while creating the dataset was how to represent a players race without inferring it from a photo. I could not find a solution, so I switched on a birth country column instead, which does not measure race or identity in any way.
+ 
 
 ## Approach
 I built this dataset from scratch while also auditing some data as well.
 
-- **Scratch:** From scratch, I created the 55 rows, scraping data from the Bleacher Report article to create an individual row for each free agent signing. I then conducted my own research to fill in certain missing values, and most importantly filled in the nationality field on my own. 
-- **Audit:** I exported two datasets from Baseball Reference, 'batting.csv' and 'pitching.csv', and then merged them into my created dataset. 
+- **Scratch:** From scratch, I created the 153 rows, scraping data from the Bleacher Report articles to create an individual row for each free agent signing. I then conducted my own research to fill in certain missing values, and added a source link to every row.
+- **Audit:** I exported batting and pitching tables from Baseball Reference for 2024 and 2025 and merged them into my created dataset. I also audited Masella's (2017) dataset, as described in data_audit.md.
 
 ## How The Dataset Was Built
 
-To create this dataset, I uwed two different webscrapers. The first one was **scrape_contracts.py**. This scraper was built in accordance to Bleacher Reports robots.txt. The scraper read the article's 74 slides, and pulled out players, teams, years, contract length, and contract value. It then wrote that into **scraped_all.csv**.
+To create this dataset, I uwed two different webscrapers. The first one was **scrape_contracts.py**. This scraper was built in accordance to Bleacher Reports robots.txt. The scraper read the two article's  slides, and pulled out players, teams, years, contract length, and contract value. It then wrote that into **scraped_3yr.csv**. (Initial creation was for 3 years of data).
 
-This scraper was extremely beneficial as it helped expedite the dataset creation, so I didn't have to go through all 74 articles slides myself. 
+This scraper was extremely beneficial as it helped expedite the dataset creation, so I didn't have to go through every slide myself. 
 
-This scraper is limited as it did not obtain all the data accurately and I had to double check a few of it's inputs. 
+This scraper is limited as it did not obtain all the data accurately and I had to double check a lot of it's inputs. 
 
-I also used a merger, **merge_stats.py**. This merger joined the **scraped_all.csv** with the **batting.csv** and **pitching.csv** exports from Baseball Reference by player name. It then created **contracts.csv** which was my final dataset, combining players, signing details, and their performance.
+I also used a merger, **merge_stats.py**. This merger joined the **scraped_3yr.csv** with the batting and pitching exports from Baseball Reference by player name, and added birth country from the Lahman database. It then created **my_contracts_3yr.csv** which was my first combined dataset of players, signing details, and their performance.
 
 This merger was limited as players who aren't the only player with their name were found in both exports and their data was not copied over. This needed to be fixed by hand.
 
+After that I edited by hand, removing certain players who were a part of trades, extensions, or minor-league deals that snuck in. I filled in missing contract values, computed missing AAV, and exported the results to **my_contracts_final.csv**, which is my final dataset.
+
 ## Dataset Columns
 
-The dataset contains 55 rows and 21 columns.
+The dataset contains 153 rows and 15 columns.
+
 
 1. id (Identifier)
-2. player (players name)
-3. pos (position)
-4. age (years)
-5. team_2024 (previous team)
-6. new_team (new team)
-7. contract_years (length of contract)
-8. total_value_usd_m (value of contract in millions)
-9. aav_usd_m (average annual value of contract)
-10. war_2024 (wins above replacement)
-11. war_type (identifies if player is batter or pitcher)
-12. games_2024 (games played)
-13. pa_or_ip_2024 (plate apperances or innings pitched)
-14. obp_2024 (on base percentage)
-15. ops_2024 (on base plus slugging)
-16. era_2024 (earned run average)
-17. sv_2024 (saves)
-18. hr_2024 (home runs)
-19. so_2024 (strike outs)
-20. source_id (Bleacher or hand)
-21. nationality (players nationality)
+2. offseason (2024-25 or 2025-26)
+3. stats_season (season the stats come from)
+4. player (players name)
+5. nationality (players birth country)
+6. pos (position)
+7. age (years)
+8. team_prev (previous team)
+9. new_team (new team)
+10. contract_years (length of contract)
+11. total_value_usd_m (value of contract in millions)
+12. aav_usd_m (average annual value of contract)
+13. war_prev (wins above replacement)
+14. war_type (identifies if player is batter or pitcher)
+15. source_url (where the contract terms come from)
 
-There are some blank values coming from players who did not play in the 2024 season. Also blank values for batting statistics by pitchers, and vise versa.
+There are some blank values for WAR_prev coming from players who did not play in the major leagues the season before signiging, such as players from Japan and Korea. Ten rows had no WAR.
 
 ## Decisions
 
-The biggest challenge I faced when creating this dataset was determining how to identify a players demographic. Initially, I wanted to investigate salary contracts when compared to race, however, there is no clear data listed anywhere on players race. I did not want to infer race either, so I decided to move on from that (for now), until I could come up with a solution. To replace this, I decided to focus on nationality, which isn't perfect. It does not represent race at all, and rather would create a whole new way of looking at salary contracts in comparison to nationality. 
+The biggest challenge I faced when creating this dataset was determining how to identify a players demographic. Initially, I wanted to investigate salary contracts when compared to race, however, there is no clear data listed anywhere on players race. I did not want to infer race either, so I decided to move on from that, so I decided to focus on birth country, which as flaws. It does not represent race aat all, and rather creates a whole new way of looking at salary contracts. 
+I started with three offseasons but dropped 2023-24 and kept just two as it was a sufficient amount of data.
 
-I also need to decide how to bridge the gap between statistics differences between batters and pitchers. WAR is the only stat that they share in common currently. 
+I decided to keep major-league contracts only and excluded trades, extensions, and minor-league deals. I counted guaranteed money as the contract value, not including bonuses and incentives.
 
-I made the decision as well, to exclude 18 pages from the Bleacher Report article that was scraped. These players were involved in trades, not free agent signings, so I decided to drop them as they were not signing a new contract. 
+I also decided to use only WAR as the performance measure, since it is widely regarded as a great tool for measuring a players performance and both batters and pitchers share it.  
 
 ## Limitations
 
@@ -71,13 +72,15 @@ One limitation in my dataset is the inability to represent the extra details of 
 
 Another large limitation is the nationality column, which doesn't represent much besides a players country of origin.
 
-# Next Steps
+The dataset covers only two offseasons and is overall fairly small. Ten rows also had missing WAR, mostly for non-US-born players.
 
-I plan on pursuing (Option 1) by creating more data computationally. My scrapers worked pretty well when creating this dataset, and I hope to create more scrapers as well as find more resources with contract data on more years. This should help expand my dataset to 500-1000+ items. 
+# Reproducing and Reuse
 
-I will first find sources that have free agent signings from my desired years, to test if they can be scraped. I will also continue to search for any resource that tracks MLB players race in anyway. I also am considering reaching out to Masella, and asking him how he identified players race. 
+Running the two scrips recreates the first stage of the dataset but not the edits I made by hand, so the final file is documented by data/dataset_documentation.md.
+merge_stats.py needs the Lahman database (https://github.com/cdalzell/Lahman) placed in the same folder as the script. 
+The notebook only needs the final csv to run.
 
-Overall, my main goal before scraping the rest of the contracts, is to find a better way to represent a players race. Currently I have no answers without inferring, so I will continue to search and see if it is possible to identify a players race from any source.
+Birth country is a place of birth, not an identity, and the data should not be used to judge individual players. Contract data comes from Bleacher Report and the sources in source_url, so check their terms before reusing it. The Lahman Baseball Database must be credited if used.
 
 ## References
 

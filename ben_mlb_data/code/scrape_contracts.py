@@ -12,23 +12,20 @@ from bs4 import BeautifulSoup
  
 FOLDER = Path(__file__).resolve().parent
 RAW = FOLDER / "raw_html"
-SCRAPED = FOLDER / "scraped_all.csv"
+SCRAPED = FOLDER / "scraped_3yr.csv"
  
-USER_AGENT = "course-project-scraper"  # a plain, honest name for what this is
+USER_AGENT = "course-project-scraper"
 HEADERS = {"User-Agent": USER_AGENT}
  
 SOURCES = [
-    # parser "slides": the Bleacher Report article is a slideshow, one signing or trade per slide.
-    {"id": "BLEACHER", "name": "bleacher", "parser": "slides",
+
+    {"id": "BR2025", "name": "bleacher2025", "parser": "slides", "offseason": "2025-26",
+     "url": "https://bleacherreport.com/articles/25309585-mlb-free-agent-tracker-2025-26-and-updates-all-latest-contract-signings-trades"},
+    {"id": "BLEACHER", "name": "bleacher", "parser": "slides", "offseason": "2024-25",
      "url": "https://bleacherreport.com/articles/10145364-mlb-free-agent-tracker-2024-updates-on-all-the-latest-contract-signings-and-trades"},
-    # Optional extra sources for cross-checking. Remove the # to use them.
-    # {"id": "ABC7", "name": "abc7", "min_chars": 90, "tags": ["p"],
-    #  "url": "https://abc7news.com/post/mlb-free-agency-tracker-latest-2024-25-offseason-trades-moves/15493386/"},
-    # {"id": "NBCSD", "name": "nbcsd", "min_chars": 25, "tags": ["p", "li"],
-    #  "url": "https://www.nbcsandiego.com/mlb/mlb-opening-day-2025-heres-everything-you-missed-during-the-offseason/3788195/"},
 ]
-INCLUDE_TRADES = False  # the article's 74 slides include 18 trades; True marks them "ok" so step 2 keeps them (no contract)
-SCRAPED_FIELDS = ["source_id", "source_url", "player", "team", "years", "total_value_usd_m",
+INCLUDE_TRADES = False 
+SCRAPED_FIELDS = ["offseason", "source_id", "source_url", "player", "team", "years", "total_value_usd_m",
                   "note", "flag", "check_text_start", "status"]
  
 NICKNAMES = {
@@ -271,7 +268,7 @@ def compare_sources(all_rows):
     by_player = {}
     for r in all_rows:
         if r["player"]:
-            by_player.setdefault(clean(r["player"]), []).append(r)
+            by_player.setdefault((r["offseason"], clean(r["player"])), []).append(r)
     both = agree = 0
     for rows in by_player.values():
         first = rows[0]
@@ -310,6 +307,7 @@ def scrape(args):
         rows, dropped = (parse_slides if source.get("parser") == "slides" else parse_text)(soup, source)
         for r in rows:
             r["source_id"], r["source_url"] = source["id"], source["url"]
+            r["offseason"] = source["offseason"]
         ok = sum(1 for r in rows if r["flag"] == "ok")
         print(f"{source['id']}: rows: {len(rows)}  |  ok: {ok}  |  need checking: {len(rows) - ok}"
               f"  |  dropped paragraphs with a $: {len(dropped)}")
